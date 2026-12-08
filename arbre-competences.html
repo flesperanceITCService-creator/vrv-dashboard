@@ -262,7 +262,7 @@ function buildSommaire(){
     if(grp) h += `<tr class="grp"><td colspan="${techs.length + 1}">${esc(grp)}</td></tr>`;
     if(!keys) continue;
     for(const k of keys){
-      h += `<tr><td class="crit" data-crit="${esc(k)}" style="cursor:pointer" title="Trier selon ce critère">${esc(k.replace(" · Normes d'installation du fabricant"," · Q1").replace(" · Confiance dépannage et service"," · Q2"))}</td>`;
+      h += `<tr><td class="crit" data-crit="${esc(k)}" style="cursor:pointer" title="Trier selon ce critère">${esc(k.replace(" — Q1 · Normes d'installation du fabricant"," — Installation").replace(" — Q2 · Confiance dépannage et service"," — Service"))}</td>`;
       for(const t of techs){
         const v = (DATA.notes[t] || {})[k];
         h += `<td class="${noteClass(v)}">${(v === null || v === undefined || v === "") ? "—" : esc(v)}</td>`;
