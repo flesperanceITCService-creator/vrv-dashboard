@@ -184,7 +184,7 @@ const normD = x => (x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLow
 let filtreD = "Tous";
 let groupeD = "Tous";
 const tuile = (v, l, c) => `<div style="flex:1;min-width:150px;background:#eef3f8;border:1px solid #c8d3de;border-radius:8px;padding:10px 12px"><div style="font-size:24px;font-weight:700;color:${c||"#1F4E78"}">${v}</div><div style="font-size:12px;color:#41586e">${l}</div></div>`;
-const ETATS_ACTIFS = ["Suivi en cours", "Info transmis – attente de date", "MEM par fournisseur"];
+const ETATS_ACTIFS = ["Suivi en cours", "Info transmis – attente de date", "MEM par fournisseur", "Attente de confirmation interne"];
 function majIndicateurs(){
   const sous = DOSSIERS.filter(d => groupeD === "Tous" || (groupeD === "VRV" ? d.vrv : !d.vrv));
   const tot = groupeD === "VRV" ? STATS_D.totalVRV : groupeD === "SANS" ? STATS_D.totalSans : STATS_D.total;
